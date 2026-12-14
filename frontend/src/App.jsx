@@ -1,4 +1,5 @@
 import "./App.css";
+import "./admin.css";
 import { useState, useEffect } from "react";
 import Cabecera from "./componentes/Cabecera.jsx";
 import TarjetaBebe from "./componentes/TarjetaBebe.jsx";
