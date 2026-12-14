@@ -38,12 +38,15 @@ function PanelAdministracion({ usuario, alVolver }) {
   //Cambio el estado de una cuenta sin eliminar sus datos
   let cambiarEstado = async (id, activo) => {
     try {
-      let response = await fetch(`http://localhost:3000/api/admin/usuarios/${id}/estado`, {
-        method: "PATCH",
-        headers: { "Content-Type": "application/json" },
-        credentials: "include",
-        body: JSON.stringify({ activo }),
-      });
+      let response = await fetch(
+        `http://localhost:3000/api/admin/usuarios/${id}/estado`,
+        {
+          method: "PATCH",
+          headers: { "Content-Type": "application/json" },
+          credentials: "include",
+          body: JSON.stringify({ activo }),
+        },
+      );
       let datos = await response.json();
 
       if (!response.ok) {
@@ -71,7 +74,9 @@ function PanelAdministracion({ usuario, alVolver }) {
         </button>
       </div>
 
-      <p>Desde aquí puedo consultar las cuentas y activar o desactivar su acceso.</p>
+      <p>
+       Consultar cuentas y activar o desactivar su acceso.
+      </p>
 
       {mensaje && <p className={`mensaje mensaje-${tipoMensaje}`}>{mensaje}</p>}
 
@@ -95,15 +100,23 @@ function PanelAdministracion({ usuario, alVolver }) {
                   <td>{cuenta.nombre_usuario}</td>
                   <td>{cuenta.correo_electronico}</td>
                   <td>{cuenta.rol}</td>
-                  <td>{Number(cuenta.activo) === 1 ? "Activa" : "Desactivada"}</td>
+                  <td>
+                    {Number(cuenta.activo) === 1 ? "Activa" : "Desactivada"}
+                  </td>
                   <td>
                     {Number(cuenta.id) === Number(usuario.id) ? (
                       <span>Tu cuenta</span>
                     ) : (
                       <button
                         type="button"
-                        className={Number(cuenta.activo) === 1 ? "boton-desactivar" : "boton-activar"}
-                        onClick={() => cambiarEstado(cuenta.id, Number(cuenta.activo) !== 1)}
+                        className={
+                          Number(cuenta.activo) === 1
+                            ? "boton-desactivar"
+                            : "boton-activar"
+                        }
+                        onClick={() =>
+                          cambiarEstado(cuenta.id, Number(cuenta.activo) !== 1)
+                        }
                       >
                         {Number(cuenta.activo) === 1 ? "Desactivar" : "Activar"}
                       </button>

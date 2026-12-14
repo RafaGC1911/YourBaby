@@ -13,3 +13,5 @@ let verificarAdmin = (req, res, next) => {
 
 //Exporto el middleware para proteger las rutas de administración
 module.exports = verificarAdmin;
+
+
