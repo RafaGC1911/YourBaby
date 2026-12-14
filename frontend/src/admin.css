@@ -56,3 +56,18 @@
     padding: 16px;
   }
 }
+
+/*Coloco el acceso de administración separado de la cabecera principal*/
+.zona-administracion {
+  display: flex;
+  justify-content: flex-end;
+  margin: 15px 0;
+}
+
+.zona-administracion button {
+  background-color: var(--color-marron-oscuro);
+}
+
+.zona-administracion button:hover {
+  background-color: var(--color-marron);
+}
