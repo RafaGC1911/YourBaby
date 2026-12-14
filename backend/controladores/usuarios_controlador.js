@@ -163,6 +163,13 @@ let iniciarSesion = async (req, res) => {
       });
     }
 
+    //Impido el acceso a las cuentas que el administrador haya desactivado
+    if (Number(usuario.activo) !== 1) {
+      return res.status(403).json({
+        message: "Esta cuenta está desactivada. Contacta con el administrador",
+      });
+    }
+
     //Comprobar que existe la clave secreta necesaria para generar el JWT
     if (!process.env.JWT_SECRET) {
       throw new Error("No se ha configurado JWT_SECRET");
@@ -200,6 +207,7 @@ let iniciarSesion = async (req, res) => {
       data: {
         id: usuario.id,
         nombre_usuario: usuario.nombre_usuario,
+        rol: usuario.rol,
       },
     });
   } catch (error) {

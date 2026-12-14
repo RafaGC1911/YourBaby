@@ -1,4 +1,5 @@
 import "./App.css";
+import "./admin.css";
 import { useState, useEffect } from "react";
 import Cabecera from "./componentes/Cabecera.jsx";
 import TarjetaBebe from "./componentes/TarjetaBebe.jsx";
@@ -9,6 +10,7 @@ import SeccionSuenos from "./componentes/SeccionSuenos.jsx";
 import SeccionPanales from "./componentes/SeccionPanales.jsx";
 import SeccionPesos from "./componentes/SeccionPesos";
 import FormularioLogin from "./componentes/FormularioLogin.jsx";
+import PanelAdministracion from "./componentes/PanelAdministracion.jsx";
 
 function App() {
   /*Estados de variables*/
@@ -20,6 +22,9 @@ function App() {
   let [comprobandoSesion, setComprobandoSesion] = useState(true);
 
   let [bebes, setBebes] = useState([]);
+
+  //Controlo si el administrador ha abierto el panel de gestión de cuentas
+  let [mostrarAdministracion, setMostrarAdministracion] = useState(false);
   let [mensaje, setMensaje] = useState("Cargando bebés...");
 
   //Controlo si el formulario para añadir un bebé está desplegado.
@@ -241,9 +246,25 @@ function App() {
       {/*CABECERA*/}
       <Cabecera />
 
+      {/*Solo muestro el acceso al panel si el backend identifica el rol admin*/}
+      {usuario.rol === "admin" && !mostrarAdministracion && (
+        <div className="zona-administracion">
+          <button type="button" onClick={() => setMostrarAdministracion(true)}>
+            Administración de cuentas
+          </button>
+        </div>
+      )}
+
      
 
       <main>
+        {mostrarAdministracion ? (
+          <PanelAdministracion
+            usuario={usuario}
+            alVolver={() => setMostrarAdministracion(false)}
+          />
+        ) : (
+        <>
         {/*Si no hay ninguna sección abierta, muestro la pantalla principal.*/}
         {seccionActiva.tipo === null && (
           <div>
@@ -352,6 +373,8 @@ function App() {
             bebeId={bebeSeleccionado.id}
             alCerrar={volverInicio}
           />
+        )}
+        </>
         )}
       </main>
 

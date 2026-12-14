@@ -1,0 +1,73 @@
+
+/*PANEL DE ADMINISTRACIÓN DE CUENTAS*/
+.panel-administracion {
+  margin-top: 25px;
+  padding: 25px;
+  background-color: var(--color-superficie);
+  border: 1px solid var(--color-beige);
+  border-radius: 16px;
+}
+
+/*Permito desplazar la tabla horizontalmente en pantallas pequeñas*/
+.tabla-usuarios-contenedor {
+  width: 100%;
+  overflow-x: auto;
+  margin-top: 20px;
+}
+
+/*Presento las cuentas en una tabla sencilla y legible*/
+.tabla-usuarios {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.tabla-usuarios th,
+.tabla-usuarios td {
+  padding: 13px;
+  border-bottom: 1px solid var(--color-beige);
+  white-space: nowrap;
+}
+
+.tabla-usuarios th {
+  color: var(--color-marron-oscuro);
+  background-color: var(--color-fondo);
+}
+
+/*Diferencio las acciones de activar y desactivar*/
+.tabla-usuarios .boton-desactivar {
+  background-color: var(--color-error);
+}
+
+.tabla-usuarios .boton-activar {
+  background-color: var(--color-marron);
+}
+
+.mensaje-exito {
+  color: #39734d;
+}
+
+.mensaje-error {
+  color: var(--color-error);
+}
+
+@media (max-width: 600px) {
+  .panel-administracion {
+    padding: 16px;
+  }
+}
+
+/*Coloco el acceso de administración separado de la cabecera principal*/
+.zona-administracion {
+  display: flex;
+  justify-content: flex-end;
+  margin: 15px 0;
+}
+
+.zona-administracion button {
+  background-color: var(--color-marron-oscuro);
+}
+
+.zona-administracion button:hover {
+  background-color: var(--color-marron);
+}
